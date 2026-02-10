@@ -1,0 +1,15 @@
+#!/bin/bash
+
+## Description: Run PHP Code Beautifier to auto-fix coding standards
+## Usage: phpcbf [path]
+## Example: "ddev phpcbf" or "ddev phpcbf web/modules/custom/mymodule"
+
+EXTENSIONS="php,module,inc,install,test,profile,theme"
+STANDARD="Drupal,DrupalPractice"
+
+if [ -z "$1" ]; then
+  # Default: fix all custom modules
+  ./vendor/bin/phpcbf --standard=$STANDARD --extensions=$EXTENSIONS web/modules/custom/
+else
+  ./vendor/bin/phpcbf --standard=$STANDARD --extensions=$EXTENSIONS "$@"
+fi

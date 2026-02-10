@@ -1,0 +1,21 @@
+#!/bin/bash
+
+## Description: Run PHPUnit tests with Drupal bootstrap and environment
+## Usage: phpunit [path] [phpunit-options]
+## Example: "ddev phpunit web/modules/custom/mymodule/tests"
+## Example: "ddev phpunit web/modules/custom/mymodule/tests/src/Unit"
+## Example: "ddev phpunit" (runs all custom module tests)
+
+BOOTSTRAP="web/core/tests/bootstrap.php"
+SIMPLETEST_DB="mysql://db:db@db/db"
+SIMPLETEST_BASE_URL="http://${DDEV_HOSTNAME}"
+
+if [ -z "$1" ]; then
+  TARGET="web/modules/custom"
+else
+  TARGET="$@"
+fi
+
+env SIMPLETEST_BASE_URL="${SIMPLETEST_BASE_URL}" \
+    SIMPLETEST_DB="${SIMPLETEST_DB}" \
+    ./vendor/bin/phpunit --bootstrap="${BOOTSTRAP}" ${TARGET} --no-coverage

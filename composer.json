@@ -1,0 +1,13 @@
+{
+  "name": "ablerz/claude-skill-drupal-module",
+  "description": "Claude Code skill for Drupal module development — acts as a senior Drupal architect with deep knowledge of Drupal 11 core APIs, modern development patterns, and best practices.",
+  "type": "claude-skill",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/ablerz/claude-skill-drupal-module",
+  "keywords": ["drupal", "claude", "claude-code", "skill", "drupal-module", "drupal11"],
+  "extra": {
+    "drupal-version": "11.x",
+    "skill-version": "1.0.0",
+    "installer-name": "custom-drupal-module"
+  }
+}

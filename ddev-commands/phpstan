@@ -1,0 +1,12 @@
+#!/bin/bash
+
+## Description: Run PHPStan static analysis
+## Usage: phpstan [path]
+## Example: "ddev phpstan" or "ddev phpstan web/modules/custom/mymodule"
+
+if [ -z "$1" ]; then
+  # Default: analyze using project config
+  ./vendor/bin/phpstan analyse
+else
+  ./vendor/bin/phpstan analyse "$@"
+fi

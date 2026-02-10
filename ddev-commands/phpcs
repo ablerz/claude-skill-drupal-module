@@ -1,0 +1,15 @@
+#!/bin/bash
+
+## Description: Run PHP CodeSniffer with Drupal standards
+## Usage: phpcs [path]
+## Example: "ddev phpcs" or "ddev phpcs web/modules/custom/mymodule"
+
+EXTENSIONS="php,module,inc,install,test,profile,theme"
+STANDARD="Drupal,DrupalPractice"
+
+if [ -z "$1" ]; then
+  # Default: check all custom modules
+  ./vendor/bin/phpcs --standard=$STANDARD --extensions=$EXTENSIONS web/modules/custom/
+else
+  ./vendor/bin/phpcs --standard=$STANDARD --extensions=$EXTENSIONS "$@"
+fi

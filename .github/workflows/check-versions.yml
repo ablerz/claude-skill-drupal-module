@@ -1,0 +1,104 @@
+name: Check for Drupal API Breaking Changes
+
+on:
+  schedule:
+    # Run on the 1st of every month at 08:00 UTC
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+jobs:
+  check-breaking-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read skill metadata
+        id: meta
+        run: |
+          DRUPAL_VERSION=$(grep 'drupal_version:' SKILL.md | head -1 | sed 's/.*drupal_version: "\(.*\)"/\1/')
+          LAST_UPDATED=$(grep 'last_updated:' SKILL.md | head -1 | sed 's/.*last_updated: "\(.*\)"/\1/')
+          echo "drupal_version=$DRUPAL_VERSION" >> $GITHUB_OUTPUT
+          echo "last_updated=$LAST_UPDATED" >> $GITHUB_OUTPUT
+          echo "Drupal version: $DRUPAL_VERSION"
+          echo "Skill last updated: $LAST_UPDATED"
+
+      - name: Fetch Drupal breaking changes RSS
+        id: changes
+        run: |
+          DRUPAL_VERSION="${{ steps.meta.outputs.drupal_version }}"
+          LAST_UPDATED="${{ steps.meta.outputs.last_updated }}"
+
+          RSS_URL="https://www.drupal.org/list-changes/drupal/rss.xml?version=${DRUPAL_VERSION}"
+          echo "Fetching: $RSS_URL"
+
+          curl -s "$RSS_URL" -o changes.xml
+
+          # Count items newer than last_updated date
+          NEW_ITEMS=$(python3 - <<EOF
+          import xml.etree.ElementTree as ET
+          from datetime import datetime
+
+          tree = ET.parse('changes.xml')
+          root = tree.getroot()
+          ns = {'dc': 'http://purl.org/dc/elements/1.1/'}
+
+          last_updated = datetime.fromisoformat('$LAST_UPDATED')
+          new_items = []
+
+          for item in root.findall('.//item'):
+              pub_date = item.find('pubDate')
+              title = item.find('title')
+              link = item.find('link')
+              if pub_date is not None:
+                  try:
+                      from email.utils import parsedate_to_datetime
+                      item_date = parsedate_to_datetime(pub_date.text).replace(tzinfo=None)
+                      if item_date > last_updated:
+                          new_items.append(f"- [{title.text}]({link.text})")
+                  except Exception:
+                      pass
+
+          print(len(new_items))
+          with open('new_changes.txt', 'w') as f:
+              f.write('\n'.join(new_items))
+          EOF
+          )
+
+          echo "new_count=$NEW_ITEMS" >> $GITHUB_OUTPUT
+          echo "New breaking changes since $LAST_UPDATED: $NEW_ITEMS"
+
+      - name: Open issue if breaking changes detected
+        if: steps.changes.outputs.new_count != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const newChanges = fs.readFileSync('new_changes.txt', 'utf8');
+            const drupalVersion = '${{ steps.meta.outputs.drupal_version }}';
+            const lastUpdated = '${{ steps.meta.outputs.last_updated }}';
+            const count = '${{ steps.changes.outputs.new_count }}';
+
+            const body = `## Drupal API Breaking Changes Detected
+
+            **${count} new change record(s)** have been published on drupal.org for Drupal **${drupalVersion}** since the skill was last updated (${lastUpdated}).
+
+            ### New changes:
+            ${newChanges}
+
+            ### Action required:
+            1. Review each change record above
+            2. Update affected \`references/*.md\` files
+            3. Update \`SKILL.md\` if any core workflow patterns changed
+            4. Bump \`skill_version\` and \`last_updated\` in SKILL.md frontmatter
+            5. Add an entry to \`CHANGELOG.md\`
+            6. Close this issue
+
+            **Full list**: https://www.drupal.org/list-changes/drupal?version=${drupalVersion}`;
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Maintenance] ${count} new Drupal ${drupalVersion} breaking changes detected`,
+              body,
+              labels: ['maintenance', 'drupal-update']
+            });
