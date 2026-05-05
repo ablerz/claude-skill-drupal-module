@@ -7,7 +7,7 @@
   "keywords": ["drupal", "claude", "claude-code", "skill", "drupal-module", "drupal11"],
   "extra": {
     "drupal-version": "11.x",
-    "skill-version": "1.0.0",
+    "skill-version": "1.1.0",
     "installer-name": "custom-drupal-module"
   }
 }

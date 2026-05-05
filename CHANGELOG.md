@@ -2,6 +2,17 @@
 
 All notable changes to this skill are documented here.
 
+## [1.1.0] — 2026-05-05
+
+### Added
+- `references/fields.md` — Custom field types, widgets, formatters, base fields, computed fields
+- `references/javascript.md` — Libraries, Drupal behaviors, `once()`, drupalSettings, AJAX framework, custom AJAX commands
+- `references/access.md` — Permissions (static + dynamic), route access (`_permission`, `_role`, `_entity_access`, `_custom_access`), custom access checker services, entity access handlers, AccessResult cacheability
+- `references/twig.md` — Custom Twig extensions (functions, filters, tests), translation patterns, sandbox/security, embed/macros, debugging
+
+### Changed
+- SKILL.md reference list and load instructions updated to include the four new files
+
 ## [1.0.0] — 2026-02-10
 
 ### Added

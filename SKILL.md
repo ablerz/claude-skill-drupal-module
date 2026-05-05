@@ -8,8 +8,8 @@ metadata:
   symfony_version: "6.x"
   phpunit_version: "9+"
   examples_branch: "4.0.x"
-  skill_version: "1.0.0"
-  last_updated: "2026-02-10"
+  skill_version: "1.1.0"
+  last_updated: "2026-05-05"
   api_reference: "https://api.drupal.org/api/drupal/11.x"
   breaking_changes: "https://www.drupal.org/list-changes/drupal?version=11.x"
 ---
@@ -60,14 +60,18 @@ Analyze what the user needs:
 When working on specific Drupal subsystems, reference the appropriate documentation from `references/`:
 - Entity work → `references/entity-api.md`
 - Plugin work → `references/plugin-api.md`
+- Field types/widgets/formatters → `references/fields.md`
 - Configuration → `references/configuration-api.md`
 - Caching → `references/cache-api.md`
 - Routing → `references/routing-system.md`
 - Forms → `references/form-api.md`
 - Database → `references/database-api.md`
 - Theming → `references/render-theming.md`
+- Twig extensions / advanced templating → `references/twig.md`
+- JavaScript / behaviors / AJAX → `references/javascript.md`
 - Events → `references/event-system.md`
 - Services → `references/dependency-injection.md`
+- Permissions / access control → `references/access.md`
 - Security → `references/security.md`
 - Testing → `references/testing-quality.md`
 
@@ -261,14 +265,18 @@ Example:
 - `references/dependency-injection.md` - Service container and dependency injection patterns
 - `references/entity-api.md` - Entity system, content entities, config entities
 - `references/plugin-api.md` - Plugin system, discovery mechanisms, derivatives
+- `references/fields.md` - Custom field types, widgets, formatters, base fields
 - `references/configuration-api.md` - Configuration management, schemas, overrides
 - `references/cache-api.md` - Cache bins, tags, contexts, max-age
 - `references/routing-system.md` - Routes, controllers, parameters, dynamic routes
 - `references/form-api.md` - Form building, validation, submission, AJAX
 - `references/database-api.md` - Query interface, transactions, best practices
-- `references/render-theming.md` - Render arrays, theme hooks, preprocess, Twig
+- `references/render-theming.md` - Render arrays, theme hooks, preprocess, Twig basics
+- `references/twig.md` - Custom Twig extensions, translation, security, debugging
+- `references/javascript.md` - Libraries, behaviors, drupalSettings, AJAX framework
 - `references/event-system.md` - Event subscribers, kernel events, entity events
 - `references/hooks.md` - Legacy hooks still relevant in Drupal 11
+- `references/access.md` - Permissions, route access, entity access, AccessResult
 - `references/security.md` - Output escaping, input validation, access control, CSRF
 - `references/testing-quality.md` - Testing with PHPUnit (unit, kernel, functional tests)
 
